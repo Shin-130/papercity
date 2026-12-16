@@ -61,9 +61,7 @@ python3 tools/render.py examples/my-street video
 
 ## 感谢
 
-把画风写成说明、把故事留给使用者，这个办法学自 [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)。没有使用它的代码和文字。
-
-想要定制一条街，或者用它给店铺、景区做指引动画，小红书找 **Shin**。
+项目的组织方式参考了 [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)。
 
 ---
 
