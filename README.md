@@ -1,0 +1,70 @@
+# 纸上小城 PaperCity
+
+**给一条真实的街，它就从白纸上长出来。**
+
+![巴塞罗那的一个路口从白纸上长出来，天黑亮灯](docs/demo.webp)
+
+- 街道和楼的轮廓来自真实地图，车会排队等红灯，天黑了窗户一扇扇亮。
+- 全部用代码画，不用生图，也不用视频模型，所以每一帧都稳，想改哪里改哪里。
+- 不只是好看：能在街上加标签、字幕、图板，把一件事讲清楚。
+- 一个 JS 文件，没有依赖。浏览器打开就能看。
+
+这套画风来自小红书账号 **Shin** 的城市讲解视频，其中《韩国的地址为什么有两个》播放 4 万。开源版是按同一套画风重新写的。
+
+## 马上看
+
+下载后，用浏览器打开 `examples/barcelona/index.html` 或 `examples/village/index.html`。点一下暂停，左右方向键跳一秒。
+
+| 例子 | 说明 |
+|---|---|
+| `examples/barcelona` | 真实地图。20 秒讲清楚：巴塞罗那的路口为什么少了四个角 |
+| `examples/village` | 自己摆的小村，不用地图。想改着玩，从这个开始 |
+
+![小村的白天和晚上](docs/village.jpg)
+
+## 画你自己的街
+
+**用 AI 做（推荐）**：把整个文件夹放进 Claude Code、Codex、Cursor 这类 AI 编程助手的 skills 目录，或者直接在这个文件夹里打开它，然后说：
+
+> 用纸上小城，画我老家门口那条街，地址是……，天黑的时候亮灯。
+
+**自己动手**：
+
+```sh
+# 1. 取街道（经纬度在地图 App 里长按就能看到）
+mkdir examples/my-street
+python3 tools/osm.py --lat 41.3918 --lon 2.1649 --radius 200 --out examples/my-street/city.js
+
+# 2. 复制一个例子来改
+cp examples/barcelona/index.html examples/my-street/
+#    照 ENGINE.md 写 film.js
+
+# 3. 导出视频（需要 pip install playwright pillow，以及 ffmpeg）
+python3 tools/render.py examples/my-street video
+```
+
+国内地图 App 给的坐标有几百米偏移。画国内的街，请到 [openstreetmap.org](https://www.openstreetmap.org) 上找到地方再取坐标。另外，国内不少地方的楼还没人画进 OpenStreetMap，取出来楼很少时，可以照小村的例子自己摆。
+
+## 文件
+
+| 文件 | 内容 |
+|---|---|
+| `STYLE.md` | 画风说明：什么不能变，颜色、镜头、怎么讲一件事 |
+| `ENGINE.md` | 数据怎么写、镜头怎么写、怎么加自己的东西 |
+| `SKILL.md` | 给 AI 助手看的步骤 |
+| `engine/papercity.js` | 画风引擎 |
+| `tools/` | 取地图、导出视频 |
+
+## 许可
+
+代码和文档用 MIT 许可，可以商用，保留署名就行。地图数据是 © OpenStreetMap contributors，用 ODbL 许可，片子里请保留那行来源。详见 [NOTICE.md](NOTICE.md)。
+
+## 感谢
+
+把画风写成说明、把故事留给使用者，这个办法学自 [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar)。没有使用它的代码和文字。
+
+想要定制一条街，或者用它给店铺、景区做指引动画，小红书找 **Shin**。
+
+---
+
+**English.** PaperCity grows a real street out of a blank sheet of paper: real footprints from OpenStreetMap, traffic that queues at the lights, windows that come on at dusk. One JavaScript file, plain Canvas 2D, no dependencies, no image or video models. Open `examples/barcelona/index.html` in a browser, or point your coding agent at `SKILL.md`. MIT licence; map data © OpenStreetMap contributors (ODbL).
