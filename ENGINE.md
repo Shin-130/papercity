@@ -71,12 +71,22 @@ props: [{ x: 10, y: 4, r: 6, draw(A, t, k) {          // k 是长出来的进度
 
 能用的画笔：`A.poly(点, 颜色)`、`A.wire(点)`、`A.box(x0, y0, x1, y1, z0, z1, 颜色)`、`A.dot`、`A.stick`、`A.P(x, y, z)`（街上的点换成画面上的点）。现成的零件：`A.part.tree / car / person / lamp / building`。前后遮挡按 `x, y` 自动排，要压在最下面就加 `bias: -900`。
 
+## 声音
+
+`video --sound` 会照着片子里发生的事配上音乐和音效：楼长出来、标签弹出、切换、亮灯，都在画面动的那一刻出声。全部是现场合成的，没有素材版权问题。
+
+- 片子里写 `bpm: 84`，标签、字幕、切换会自动对到最近的半拍。一拍是 60 / 84 秒，自己写的动画也按拍子来排，最贴。
+- 自己加的动作要自己报时间：`sounds: [{ t: 5, kind: 'pop' }, { t: 8, end: 18, peak: 14, kind: 'train' }]`。`kind` 可以是 `pop` 弹出、`label` 标签、`sweep` 扫过、`train` 列车、`water` 水声；`pan` 从 -1 到 1，表示左右。
+- 片长留出最后一个和弦的余音。84 拍时一小节 2.857 秒，片长取小节数 × 2.857，再加 1.5 秒左右。
+- 只改声音不用重新渲染画面：`python3 tools/render.py <片子文件夹> sound`。
+- 有人声旁白时用 `--audio`，不要同时用 `--sound`。
+
 ## 工具
 
 | 命令 | 做什么 |
 |---|---|
 | `python3 tools/osm.py --lat … --lon … --radius 200 --out …/city.js` | 从 OpenStreetMap 取真实街道。只用 Python 自带的库。`--drive left` 靠左行驶；`--palette japan` 选配色；地图上没有树时会自动种一些（示意），不要就加 `--no-plant`；`--levels 5` 地图没写层数时按几层算 |
 | `python3 tools/render.py <片子文件夹> stills 1 4 8` | 出静帧和一张总览图 |
-| `python3 tools/render.py <片子文件夹> video` | 出 mp4。需要 `pip install playwright pillow` 和 ffmpeg |
+| `python3 tools/render.py <片子文件夹> video --sound` | 出 mp4，带音乐和音效。需要 `pip install playwright pillow numpy` 和 ffmpeg；不要声音就去掉 `--sound` |
 
 直接用浏览器打开 `index.html` 就能看，点一下暂停，左右方向键跳一秒。

@@ -6,6 +6,7 @@
 
 - 街道和楼的轮廓来自真实地图，车会排队等红灯，天黑了窗户一扇扇亮。
 - 全部用代码画，不用生图，也不用视频模型，所以每一帧都稳，想改哪里改哪里。
+- 自带音乐和音效：楼长出来、标签弹出、天黑亮灯，都在动的那一刻出声。
 - 不只是好看：能在街上加标签、字幕、图板，把一件事讲清楚。
 - 一个 JS 文件，没有依赖。浏览器打开就能看。
 
@@ -47,8 +48,8 @@ python3 tools/osm.py --lat 41.3918 --lon 2.1649 --radius 200 --out examples/my-s
 cp examples/barcelona/index.html examples/my-street/
 #    照 ENGINE.md 写 film.js
 
-# 3. 导出视频（需要 pip install playwright pillow，以及 ffmpeg）
-python3 tools/render.py examples/my-street video
+# 3. 导出视频（需要 pip install playwright pillow numpy，以及 ffmpeg）
+python3 tools/render.py examples/my-street video --sound
 ```
 
 国内地图 App 给的坐标有几百米偏移。画国内的街，请到 [openstreetmap.org](https://www.openstreetmap.org) 上找到地方再取坐标。另外，国内不少地方的楼还没人画进 OpenStreetMap，取出来楼很少时，可以照小村的例子自己摆。

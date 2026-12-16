@@ -9,6 +9,8 @@ const mid = []; { let carry = 0; for (let i = 1; i < east.p.length; i++) { const
 // every side street whose name ends in a number, with its mouth on the avenue
 const soi = CITY.roads.map(r => { const n = /^ซอยสุขุมวิท (\d+)$/.exec(r.name || ''); if (!n) return null; const e = [r.p[0], r.p[r.p.length - 1]].map(q => [q, Math.min(near(east.p, q)[2], near(west.p, q)[2])]).sort((a, b) => a[1] - b[1])[0]; return { n: +n[1], m: e[0], p: r.p[0] === e[0] ? r.p : r.p.slice().reverse(), w: r.w }; }).filter(s => s && Math.hypot(...s.m) < 190).sort((a, b) => a.m[0] - b.m[0]);
 const strip = (A, s, k, col) => { let left = 75 * k; const a = [], b = []; for (let i = 1; i < s.p.length && left > 0; i++) { const p = s.p[i - 1], q = s.p[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]), u = Math.min(1, left / l), nx = -(q[1] - p[1]) / l * s.w / 2, ny = (q[0] - p[0]) / l * s.w / 2, e = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]; if (i === 1) { a.push([p[0] + nx, p[1] + ny]); b.push([p[0] - nx, p[1] - ny]); } a.push([e[0] + nx, e[1] + ny]); b.push([e[0] - nx, e[1] - ny]); left -= l; } if (a.length > 1) A.poly([...a, ...b.reverse()], col, 1, 1); };
+// on the beat (84 bpm): 20, then 27, then the other numbers rolling along the avenue
+const BEAT = 60 / 84, HIT = [5 * BEAT, 6 * BEAT], ROLL = 11 * BEAT, STEP = BEAT / 2;
 const ODD = 'rgba(125,147,220,.82)', EVEN = 'rgba(240,125,112,.82)', first = s => s.n === 20 || s.n === 27;
 const rail = mid.slice(1).map((b, i) => { const a = mid[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l, P = (s, w, z) => [a[0] + ux * s - uy * w, a[1] + uy * s + ux * w, z];
   return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, r: 14, h: 18, draw(A, t, k) {
@@ -23,11 +25,12 @@ const rail = mid.slice(1).map((b, i) => { const a = mid[i], l = Math.hypot(b[0] 
   } }; });
 
 PaperCity.film({
-  city: CITY, duration: 18,
-  grow: { t: .2, d: 4.2, x: 0, y: 0, r: 420 },
-  dusk: t => Math.max(0, Math.min(1, (t - 14.2) / 2.4)),
-  subtitles: [[3.2, 6.4, '曼谷的 20 巷，正对面是 27 巷。'], [7, 10.2, '路北全是单号，路南全是双号，各数各的。'], [10.6, 13.8, '北边巷子开得多，号码就跑到前面去了。'], [14.4, 17.6, '所以找地址，先看单双，再选站哪一边。']],
-  props: rail.concat(soi.map((s, i) => ({ x: s.m[0], y: s.m[1], r: 90, bias: -900, draw(A, t) { strip(A, s, A.ss((t - (first(s) ? 2.8 : 7.2 + i * .16)) / .7), s.n % 2 ? ODD : EVEN); } }))),
-  shots: [{ t: 0, cam: [{ t: 0, x: 0, y: 0, zoom: 17, turn: 2, tilt: 37 }, { t: 3.4, x: 0, y: 0, zoom: 10, turn: 5, tilt: 40 }, { t: 6.4, x: 0, y: 0, zoom: 11, turn: 7, tilt: 41 }, { t: 9, x: 0, y: 0, zoom: 3.7, turn: 8, tilt: 42 }, { t: 13.6, x: 0, y: 0, zoom: 3.5, turn: 10, tilt: 42 }, { t: 18, x: 0, y: 0, zoom: 13, turn: 13, tilt: 38 }],
-    over(A, _, t) { soi.forEach((s, i) => { const k = A.pop(t, first(s) ? 3.5 : 7.4 + i * .16) * (first(s) ? 1 : A.clamp((14.6 - t) / .3)), q = A.P(...s.p[0], 0), big = first(s) ? A.ss((7.2 - t) / .8) : 0, up = s.n % 2 ? -1 : 1; if (k > 0) { const x = q[0] + up * -1 * (34 + 60 * big), y = q[1] + up * (46 + 70 * big); A.pill(Math.max(70, Math.min(1010, x)), Math.min(y, 1080 - 236), `${s.n}${big > .5 || first(s) ? ' 巷' : ''}`, s.n % 2 ? A.C.sky : A.C.coral, k, 32 + 22 * big); } }); } }]
+  city: CITY, duration: 19, bpm: 84,
+  grow: { t: .25, d: 4.036, x: 0, y: 0, r: 420 },
+  dusk: t => Math.max(0, Math.min(1, (t - 14.1) / 2.4)),
+  subtitles: [[3.57, 6.6, '曼谷的 20 巷，正对面是 27 巷。'], [7.14, 10.3, '路北全是单号，路南全是双号，各数各的。'], [10.71, 13.9, '北边巷子开得多，号码就跑到前面去了。'], [14.29, 17.8, '所以找地址，先看单双，再选站哪一边。']],
+  sounds: soi.map((s, i) => first(s) ? { t: HIT[s.n === 27 ? 1 : 0], kind: 'label', pan: s.n === 27 ? .3 : -.2 } : { t: ROLL + i * STEP, kind: 'pop', n: 7 + i, pan: i / soi.length * 1.6 - .8 }).concat([{ t: 8.6, end: 20.5, peak: 17.3, kind: 'train' }]),
+  props: rail.concat(soi.map((s, i) => ({ x: s.m[0], y: s.m[1], r: 90, bias: -900, draw(A, t) { strip(A, s, A.ss((t - (first(s) ? HIT[s.n === 27 ? 1 : 0] - .25 : ROLL + i * STEP - .1)) / .7), s.n % 2 ? ODD : EVEN); } }))),
+  shots: [{ t: 0, cam: [{ t: 0, x: 0, y: 0, zoom: 17, turn: 2, tilt: 37 }, { t: 3.57, x: 0, y: 0, zoom: 10, turn: 5, tilt: 40 }, { t: 6.4, x: 0, y: 0, zoom: 11, turn: 7, tilt: 41 }, { t: 9, x: 0, y: 0, zoom: 3.7, turn: 8, tilt: 42 }, { t: 13.6, x: 0, y: 0, zoom: 3.5, turn: 10, tilt: 42 }, { t: 19, x: 0, y: 0, zoom: 13, turn: 13, tilt: 38 }],
+    over(A, _, t) { soi.forEach((s, i) => { const k = A.pop(t, first(s) ? HIT[s.n === 27 ? 1 : 0] : ROLL + i * STEP) * (first(s) ? 1 : A.clamp((14.6 - t) / .3)), q = A.P(...s.p[0], 0), big = first(s) ? A.ss((7.2 - t) / .8) : 0, up = s.n % 2 ? -1 : 1; if (k > 0) { const x = q[0] + up * -1 * (34 + 60 * big), y = q[1] + up * (46 + 70 * big); A.pill(Math.max(70, Math.min(1010, x)), Math.min(y, 1080 - 236), `${s.n}${big > .5 || first(s) ? ' 巷' : ''}`, s.n % 2 ? A.C.sky : A.C.coral, k, 32 + 22 * big); } }); } }]
 });

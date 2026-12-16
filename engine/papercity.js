@@ -48,6 +48,8 @@ function crossings(A, B) {
 const area = p => { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return a / 2; };
 
 function film(F) {
+// with bpm, labels, subtitles and cuts move to the nearest half beat, so that the picture and the music land together
+if (F.bpm && !F.snapped) { const h = 30 / F.bpm, on = t => Math.round(t / h) * h; F.snapped = true; (F.labels || []).forEach(l => { l.t = on(l.t); }); (F.subtitles || []).forEach(q => { q[0] = on(q[0]); }); F.shots.forEach(q => { if (q.t) q.t = on(q.t + (q.d || .7)) - (q.d || .7); }); }
 const W = F.width || 1080, H = F.height || 1080, FPS = F.fps || 30, CITY = F.city || {}, G = { ...GROUND, ...(CITY.colors || {}) };
 const canvas = document.getElementById('c') || document.body.appendChild(document.createElement('canvas')); canvas.width = W; canvas.height = H;
 const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
@@ -288,6 +290,14 @@ function render(t) {
   g = out; g.save(); g.scale(U, U); subtitle(t); if (CITY.credit) { g.globalAlpha = .75; text(CITY.credit, 1064, 1080 * H / W - 14, 17, dusk > .5 && !s.board ? '#FFFFFF' : C.ink, 500, 'right'); } g.restore();
 }
 root.frame = i => { render(i / FPS); return canvas.toDataURL('image/jpeg', .93).slice(23); };
+// what happens when, for tools/sound.py: every sound starts at the moment you see its cause
+root.soundEvents = () => {
+  const E = [], pan = p => clamp(p[0] / W * 2 - 1, -1, 1), dk = t => typeof F.dusk === 'function' ? F.dusk(t) : F.dusk || 0, camAt = t => { let i = SHOTS.length - 1; while (i > 0 && SHOTS[i].t > t) i--; if (SHOTS[i].cam) setCam(SHOTS[i].cam, t); return !!SHOTS[i].cam; };
+  if (GROW) { E.push({ t: GROW.t, end: GROW.t + GROW.d, kind: 'spread' }); for (const [list, d, kind] of [[buildings, 22, 'rise'], [trees, 14, 'tree']]) list.forEach(b => { const R = Math.hypot(b.x - GROW.x, b.y - GROW.y) + d * .42, t = GROW.t + GROW.d * Math.pow(Math.max(0, (R - 4) / (GROW.r - 4)), 1 / 1.7); if (t > GROW.t + GROW.d || !camAt(t)) return; const p = P(b.x, b.y, (b.h || 3) / 2), m = b.h ? Math.min(b.r * .7 * cam.s, W * .3) : 0; if (p[0] < -m || p[0] > W + m || p[1] < -m || p[1] > H + m) return; E.push({ t, kind, pan: pan(p), size: kind === 'rise' ? b.r * Math.sqrt(b.h) * cam.s / W : .1 }); }); }
+  (F.labels || []).forEach(l => E.push({ t: l.t, kind: 'label', pan: l.pos[0] / 540 - 1 })); SHOTS.forEach((s, i) => { if (i) E.push({ t: s.t, end: s.t + (s.d || .7), kind: 'cut' }); });
+  let a = null; for (let t = 0; t <= DUR; t += 1 / 30) { const k = dk(t); if (k > .3 && a === null) a = t; if (a !== null && (k > .95 || t + 1 / 30 > DUR)) { E.push({ t: a, end: t, kind: 'lights' }); break; } }
+  (F.sounds || []).forEach(q => E.push({ pan: 0, ...q })); return { events: E.sort((x, y) => x.t - y.t), duration: DUR, bpm: F.bpm || 84, dusk: Array.from({ length: Math.ceil(DUR * 4) + 1 }, (_, i) => dk(i / 4)), board: SHOTS.map((s, i) => [s.t, i + 1 < SHOTS.length ? SHOTS[i + 1].t : DUR, !!s.board]).filter(q => q[2]).map(q => q.slice(0, 2)), last: F.lastChord || 0, water: !!(CITY.waters || []).length };
+};
 root.META = { frames: Math.round(DUR * FPS), fps: FPS, width: W, height: H, warnings: WARN };
 // live preview: plays in a loop; click to pause, left/right arrow to step one second
 if (!/[?&]still/.test(location.search)) { let t = 0, last = 0, run = true; const tick = n => { if (run) t = (t + Math.min(.1, (n - last) / 1000)) % DUR; last = n; render(t); requestAnimationFrame(tick); }; requestAnimationFrame(n => { last = n; tick(n); }); canvas.onclick = () => run = !run; addEventListener('keydown', e => { if (e.key === 'ArrowRight') t = (t + 1) % DUR; if (e.key === 'ArrowLeft') t = Math.max(0, t - 1); if (e.key === ' ') run = !run; }); }

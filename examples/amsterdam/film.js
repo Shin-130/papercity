@@ -8,10 +8,11 @@ const boat = (from, to, t0, d, col) => ({ at: t => { const u = (t - t0) / d; ret
 } });
 
 PaperCity.film({
-  city: CITY, duration: 12,
-  grow: { t: .2, d: 4, x: 6, y: 40, r: 300 },
-  dusk: t => Math.max(0, Math.min(1, (t - 7.8) / 2.6)),
-  subtitles: [[4.4, 7.4, '阿姆斯特丹的老城，一圈圈绕着运河。']],
+  city: CITY, duration: 13, bpm: 84,
+  grow: { t: .25, d: 4.036, x: 6, y: 40, r: 300 },
+  dusk: t => Math.max(0, Math.min(1, (t - 7.9) / 2.6)),
+  subtitles: [[4.29, 7.6, '阿姆斯特丹的老城，一圈圈绕着运河。']],
+  sounds: [{ t: .6, end: 12.6, kind: 'water' }],
   props: [boat([3, 138], [5.5, 12], 1.5, 17, '#E0604F'), boat([1, 18], [-3, 140], 3, 22, '#5B7FA8')],
-  shots: [{ t: 0, cam: [{ t: 0, x: 4, y: 46, zoom: 15, turn: 40, tilt: 34 }, { t: 4.4, x: 2, y: 50, zoom: 5.4, turn: 46, tilt: 38 }, { t: 8, x: 2, y: 66, zoom: 13, turn: 52, tilt: 35 }, { t: 12, x: 2, y: 78, zoom: 16, turn: 56, tilt: 34 }] }]
+  shots: [{ t: 0, cam: [{ t: 0, x: 4, y: 46, zoom: 15, turn: 40, tilt: 34 }, { t: 4.29, x: 2, y: 50, zoom: 5.4, turn: 46, tilt: 38 }, { t: 8.57, x: 2, y: 66, zoom: 13, turn: 52, tilt: 35 }, { t: 13, x: 2, y: 78, zoom: 16, turn: 56, tilt: 34 }] }]
 });

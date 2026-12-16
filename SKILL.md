@@ -31,7 +31,7 @@ description: 把一条真实的街画成会动的等轴小城，从白纸上长�
    配色从 `mediterranean`、`japan`、`jiangnan`、`nordic`、`brick` 里挑最像的；都不像就照实景照片自己写 `walls` 和 `roofs`。靠左行驶的地方加 `--drive left`。
    看输出里的街名对不对。楼很少（不到 30 栋）说明这一带地图不全：告诉用户，换半径、换邻近的路口，或者照 `examples/village` 自己摆，并说明哪些是示意。
 3. **先看静帧。** 复制 `examples/village/index.html`，写 `film.js`，然后 `python3 tools/render.py examples/my-street stills`，打开 `out/sheet.jpg` 对照 `STYLE.md` 最后的检查表。不过关就改，不要急着出片。
-4. **出片。** `python3 tools/render.py examples/my-street video`，有配音就加 `--audio voice.mp3`。把终端里以 `check:` 开头的提醒都处理掉。
+4. **出片。** `python3 tools/render.py examples/my-street video --sound`，会按画面自动配音乐和音效（写法见 `ENGINE.md` 的「声音」，片子里要写 `bpm: 84`）。有人声旁白就改用 `--audio voice.mp3`。把终端里以 `check:` 开头的提醒都处理掉。
 5. **交付。** 给 `out/film.mp4`，也告诉用户可以直接打开 `index.html` 看，点一下暂停。
 
 ## 不能省的

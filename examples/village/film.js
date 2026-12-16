@@ -11,10 +11,10 @@ const lamps = []; for (let x = -80; x < 80; x += 15.3) if (Math.abs(((x - 1.5) %
 const city = { drive: 'left', roads, buildings, trees, lamps, bus: '#8FB7A6', waters: [[[-170, 24.5], [170, 24.5], [170, 31.5], [-170, 31.5]]], greens: [[[-170, 21], [170, 21], [170, 36], [-170, 36]]] };
 
 PaperCity.film({
-  city, duration: 12,
-  grow: { t: .2, d: 4, x: 1.5, y: 2, r: 190 },
+  city, duration: 13, bpm: 84,
+  grow: { t: .25, d: 4.036, x: 1.5, y: 2, r: 190 },
   dusk: t => Math.max(0, Math.min(1, (t - 7.6) / 2.6)),
-  subtitles: [[4.6, 7.4, '没有地图，也能摆出一座小村。']],
+  subtitles: [[4.29, 7.5, '没有地图，也能摆出一座小村。']],
   labels: [{ t: 5, end: 7.3, text: '从一条路开始', at: [1.5, 2, 0], pos: [330, 190], color: 'yellow' }],
-  shots: [{ t: 0, cam: [{ t: 0, x: 1.5, y: 2, zoom: 30, turn: 38, tilt: 32 }, { t: 4.4, x: 1.5, y: 4, zoom: 12, turn: 41, tilt: 34 }, { t: 8, x: 2, y: 11, zoom: 20, turn: 44, tilt: 32 }, { t: 12, x: 2, y: 13, zoom: 25, turn: 47, tilt: 31 }] }]
+  shots: [{ t: 0, cam: [{ t: 0, x: 1.5, y: 2, zoom: 30, turn: 38, tilt: 32 }, { t: 4.29, x: 1.5, y: 4, zoom: 12, turn: 41, tilt: 34 }, { t: 8, x: 2, y: 11, zoom: 20, turn: 44, tilt: 32 }, { t: 13, x: 2, y: 13, zoom: 25, turn: 47, tilt: 31 }] }]
 });
