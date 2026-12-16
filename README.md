@@ -27,15 +27,17 @@
 
 ## 画你自己的街
 
-**用 AI 做（推荐）**：先装成 skill，以 Claude Code 为例：
+**用 AI 做（推荐）**：打开你电脑上的 AI 助手，Claude Code、Codex、Cursor、OpenClaw 都行，只要它能在电脑上跑代码。把这段话发给它，街名换成你想画的：
+
+> 用 https://github.com/Shin-130/papercity ，照里面的 SKILL.md，画哥本哈根新港，天黑的时候亮灯，配上音乐，导出视频。
+
+第一稿哪里不对，接着说就行，比如「水里那几栋楼，改成船」。
+
+常用的话，可以装成 skill，以后说一句「用纸上小城画……」就行。放到你那个助手的 skills 文件夹里，以 Claude Code 为例：
 
 ```sh
 git clone https://github.com/Shin-130/papercity.git ~/.claude/skills/papercity
 ```
-
-用 Codex、Cursor 这类别的助手，就放到它自己的 skills 目录，或者直接在这个文件夹里打开它。然后说：
-
-> 用纸上小城，画我老家门口那条街，地址是……，天黑的时候亮灯。
 
 **自己动手**：
 
