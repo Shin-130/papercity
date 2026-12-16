@@ -13,14 +13,16 @@
 
 ## 马上看
 
-下载后，用浏览器打开 `examples/barcelona/index.html` 或 `examples/village/index.html`。点一下暂停，左右方向键跳一秒。
+下载后，用浏览器打开任意一个案例里的 `index.html`，点一下暂停，左右方向键跳一秒。
 
-| 例子 | 说明 |
+| | |
 |---|---|
-| `examples/barcelona` | 真实地图。20 秒讲清楚：巴塞罗那的路口为什么少了四个角 |
-| `examples/village` | 自己摆的小村，不用地图。想改着玩，从这个开始 |
+| ![曼谷](docs/bangkok.webp) | ![纽约](docs/newyork.webp) |
+| **曼谷** `examples/bangkok`<br>20 巷的正对面，为什么是 27 巷。规律直接画在真实的街上 | **纽约** `examples/newyork`<br>熨斗大厦：两条路夹出来的尖角 |
+| ![阿姆斯特丹](docs/amsterdam.webp) | ![小村](docs/village.webp) |
+| **阿姆斯特丹** `examples/amsterdam`<br>运河、窄房子和会开的船 | **小村** `examples/village`<br>不用地图，自己摆的。想改着玩，从这个开始 |
 
-![小村的白天和晚上](docs/village.jpg)
+最上面那张是 `examples/barcelona`，20 秒讲清楚巴塞罗那的路口为什么少了四个角。
 
 ## 画你自己的街
 

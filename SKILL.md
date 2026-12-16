@@ -15,6 +15,9 @@ description: 把一条真实的街画成会动的等轴小城，从白纸上长�
 | `ENGINE.md` | 写 `city.js`、`film.js` 之前。数据怎么写、镜头怎么写 |
 | `examples/village/film.js` | 最短的例子，自己摆街道 |
 | `examples/barcelona/film.js` | 真实地图，加标签、图板、字幕 |
+| `examples/bangkok/film.js` | 从地图里读街名，把规律直接画在街上；自己加高架和列车 |
+| `examples/amsterdam/film.js` | 水面上会动的船 |
+| `examples/newyork/film.js` | 高楼多的地方怎么选角度，怎么给一栋楼单独换颜色 |
 
 例子只用来学写法。**不要照抄例子的故事、镜头和台词**，按用户的地方和用户要说的事重新设计。
 

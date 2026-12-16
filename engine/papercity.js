@@ -170,7 +170,7 @@ function drawBuilding(b, k) {
   for (const { a, c, nx, ny, st, i } of E) {
     const L = Math.hypot(nx, ny), right = (nx * cam.ca - ny * cam.sa) / L, f = lerp(1.02, .84, ss((right + 1) / 2)), N = [nx / L, ny / L], at = (u, o, z) => [lerp(a[0], c[0], u) + N[0] * o, lerp(a[1], c[1], u) + N[1] * o, z];
     poly([[...a, 0], [...c, 0], [...c, h], [...a, h]], b.wall, f);
-    if (cam.s < 4 || L < 1.8 || k < .6) continue;
+    if (cam.s < 2.6 || L < 1.8 || k < .6) continue;
     const m = Math.max(1, Math.round(L / (b.type === 'glass' ? 2.4 : 2.9))), pa = P(...a), pc = P(...c); if (Math.abs(pa[0] - pc[0]) / m < 3.2) continue; // seen almost edge-on: windows would turn into a black smear
     for (let z = 0; z < fl; z++) {
       const shop = z === 0 && st && b.type !== 'house' && b.h > 7, z0 = z * fh, r0 = hash(b.seed, z, i);
@@ -184,9 +184,9 @@ function drawBuilding(b, k) {
     }
   }
   if (b.type === 'house' && n === 4) return roof(b, h, k);
-  poly(b.p.map(q => [q[0], q[1], h + .5 * k]), b.wall, 1.05);
+  const rim = cam.s > 5 && b.r > 3; poly(b.p.map(q => [q[0], q[1], h + .5 * k]), rim ? b.wall : b.roof, rim ? 1.05 : 1);
   E.forEach(({ a, c, nx, ny }) => { const right = (nx * cam.ca - ny * cam.sa) / Math.hypot(nx, ny); poly([[...a, h], [...c, h], [...c, h + .5 * k], [...a, h + .5 * k]], b.wall, lerp(1.06, .9, (right + 1) / 2), .8); });
-  if (cam.s > 5 && b.r > 3) { const q = b.p.map(v => [b.x + (v[0] - b.x) * (1 - .7 / b.r), b.y + (v[1] - b.y) * (1 - .7 / b.r), h + .5 * k]); poly(q, b.roof, 1, .7);
+  if (rim) { const q = b.p.map(v => [b.x + (v[0] - b.x) * (1 - .7 / b.r), b.y + (v[1] - b.y) * (1 - .7 / b.r), h + .5 * k]); poly(q, b.roof, 1, .7);
     if (cam.s > 6 && k > .95) { const red = parse(b.roof)[0] - parse(b.roof)[2] > 40, z = h + .5; g.save(); path(q); g.clip(); let L = 0, u = [1, 0]; for (let i = 0; i < n; i++) { const a = b.p[i], c = b.p[(i + 1) % n], l = Math.hypot(c[0] - a[0], c[1] - a[1]); if (l > L) { L = l; u = [(c[0] - a[0]) / l, (c[1] - a[1]) / l]; } }
       if (red) { g.beginPath(); for (let o = -b.r; o < b.r; o += 1.15) { const a = P(b.x - u[1] * o - u[0] * b.r, b.y + u[0] * o - u[1] * b.r, z), c = P(b.x - u[1] * o + u[0] * b.r, b.y + u[0] * o + u[1] * b.r, z); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); } g.strokeStyle = tone(b.roof, .88); g.lineWidth = lw(.8); g.stroke(); }
       else { g.beginPath(); for (const w of [u, [-u[1], u[0]]]) for (let o = -b.r; o < b.r; o += 3.2) { const a = P(b.x - w[1] * o - w[0] * b.r, b.y + w[0] * o - w[1] * b.r, z), c = P(b.x - w[1] * o + w[0] * b.r, b.y + w[0] * o + w[1] * b.r, z); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); } g.strokeStyle = tone(b.roof, .93); g.lineWidth = lw(.6); g.stroke(); }
@@ -256,7 +256,7 @@ function drawCity(t, keys, extra) {
     people.forEach(p => { const n = p.b - p.a, u = ((p.ph + t * p.v) % (2 * n)), s = p.a + (u < n ? u : 2 * n - u), q = along(p.r.p, p.r.L, s), x = q[0] - q[3] * p.off, y = q[1] + q[2] * p.off; if (!seen(x, y, 1, 2)) return; const k = up(x, y, t, 10); if (k > 0) add(x, y, () => drawPerson(x, y, p.col, p.hair, t * 7 * p.v + p.ph, k)); }); }
   if (beams.length) { g.save(); g.globalCompositeOperation = 'screen'; beams.forEach(b => { path(b); g.fillStyle = `rgba(255,196,104,${.42 * ss((dusk - .35) / .4)})`; g.fill(); }); g.restore(); }
   if (dusk > .2) { g.save(); g.globalCompositeOperation = 'screen'; lamps.forEach(q => { if (!seen(q[0], q[1], 6)) return; const p = P(q[0], q[1], 0), r = 5.5 * cam.s; g.save(); g.translate(p[0], p[1]); g.scale(1, cam.se); const a = g.createRadialGradient(0, 0, 0, 0, 0, r); a.addColorStop(0, `rgba(255,200,110,${.42 * ss((dusk - .2) / .5)})`); a.addColorStop(1, 'rgba(255,200,110,0)'); g.fillStyle = a; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.restore(); }); g.restore(); }
-  (F.props || []).concat(extra || []).forEach(q => { const k = up(q.x, q.y, t, 12); if (k > 0 && seen(q.x, q.y, q.r || 8, q.h || 10)) add(q.x, q.y, () => q.draw(API, t, k), q.bias); });
+  (F.props || []).concat(extra || []).forEach(q => { if (q.at) [q.x, q.y] = q.at(t); const k = up(q.x, q.y, t, 12); if (k > 0 && seen(q.x, q.y, q.r || 8, q.h || 10)) add(q.x, q.y, () => q.draw(API, t, k), q.bias); });
   V.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(v => v[2]());
 }
 // ------------------------------------------------------------------ paper boards and labels (screen space)

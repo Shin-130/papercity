@@ -75,9 +75,10 @@ def main():
             size = abs(sum(q[i][0] * q[(i + 1) % len(q)][1] - q[(i + 1) % len(q)][0] * q[i][1] for i in range(len(q)))) / 2
             if size < 12: continue
             h = number(t.get('height')) or (number(t.get('building:levels')) or (o.levels if size > 40 else 1)) * 3.4
-            b = dict(p=q, h=round(min(h, 70), 1))
+            b = dict(p=q, h=round(min(h, 120), 1))
             if t['building'] in ('house', 'detached', 'semidetached_house', 'bungalow') and len(q) == 4: b['type'] = 'house'; b['h'] = round(min(b['h'], 7.5), 1)
-            if h > 45 and t['building'] in ('office', 'commercial', 'yes'): b['type'] = 'glass'
+            year = number((t.get('start_date') or t.get('building:year') or '')[-4:] if '-' not in (t.get('start_date') or '') else t['start_date'][:4], 0)
+            if h > 24 and (t.get('building:material') == 'glass' or year >= 1965): b['type'] = 'glass'
             buildings.append(b)
         elif t.get('natural') == 'water' or t.get('waterway') == 'riverbank': waters.append(q)
         elif t.get('leisure') in ('park', 'garden', 'pitch') or t.get('landuse') in ('grass', 'forest') or t.get('natural') in ('wood', 'scrub'): greens.append(q)

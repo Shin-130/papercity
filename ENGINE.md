@@ -67,6 +67,8 @@ props: [{ x: 10, y: 4, r: 6, draw(A, t, k) {          // k 是长出来的进度
 } }]
 ```
 
+会动的东西，把 `x, y` 换成 `at: t => [x, y]`，前后遮挡会跟着它走。例子：`examples/amsterdam` 的船、`examples/bangkok` 的轻轨。
+
 能用的画笔：`A.poly(点, 颜色)`、`A.wire(点)`、`A.box(x0, y0, x1, y1, z0, z1, 颜色)`、`A.dot`、`A.stick`、`A.P(x, y, z)`（街上的点换成画面上的点）。现成的零件：`A.part.tree / car / person / lamp / building`。前后遮挡按 `x, y` 自动排，要压在最下面就加 `bias: -900`。
 
 ## 工具
