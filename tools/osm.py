@@ -5,7 +5,7 @@
 
 Uses only the standard library. The data is (c) OpenStreetMap contributors, ODbL: keep the credit line in your film.
 """
-import argparse, json, math, random, sys, time, urllib.request
+import os, argparse, json, math, random, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 
 WIDTH = dict(motorway=14, trunk=14, primary=14, secondary=12, tertiary=9.5, residential=7, unclassified=7, living_street=6, service=4.5, pedestrian=8, footway=2.4, path=2, cycleway=2.2)
@@ -138,6 +138,7 @@ def main():
             x, y = rnd.uniform(-o.radius, o.radius), rnd.uniform(-o.radius, o.radius)
             if math.hypot(x, y) < o.radius and free(x, y, 4): trees.append((round(x, 1), round(y, 1))); planted += 1
     city = dict(palette=o.palette, credit='© OpenStreetMap contributors', drive=o.drive, roads=roads, buildings=buildings, trees=trees, greens=greens, waters=waters)
+    os.makedirs(os.path.dirname(o.out) or '.', exist_ok=True)
     with open(o.out, 'w', encoding='utf-8') as f: f.write('// Map data (c) OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright\nwindow.CITY=' + json.dumps(city, ensure_ascii=False, separators=(',', ':')) + ';\n')
     print(f'{o.out}: {len(buildings)} buildings, {len(roads)} streets, {len(trees)} trees' + (f' ({planted} of them planted by this tool, not on the map)' if planted else ''))
     if len(buildings) < 30: print('   Few buildings here: the map may be incomplete. Try another spot, or place them by hand (see examples/village).')
